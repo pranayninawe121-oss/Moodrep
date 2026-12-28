@@ -29,7 +29,7 @@ fieldset{border:0;padding:0;margin:24px 0 0}legend{padding:0;margin-bottom:10px;
 #map{width:100%;max-height:600px;display:block}#map .b{fill:#ffffff1c}#map [data-m]{fill:#ffffff4d;cursor:pointer;transition:fill .2s}#map [data-m]:hover{fill:#ffffff80}#map [data-m].on{fill:url(#glow)}#map text{fill:#f0cfd6;font:500 15px "Hanken Grotesk",sans-serif;text-anchor:middle}
 @media(max-width:640px){#top .in{grid-template-columns:minmax(0,1fr)}#map{max-height:380px}}
 </style>
-<section id="top" class="band"><div class="in"><p id="brand" class="big"><svg width="30" height="26" viewBox="4 5 24 22" aria-hidden="true"><path d="M7 11v10M11 8v16M11 16h10M21 8v16M25 11v10" stroke="#ff8a66" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>Moodrep</p><div>
+<section id="top" class="band"><div class="in"><p id="brand" class="big"><svg width="30" height="26" viewBox="4 5 24 22" aria-hidden="true"><path d="M7 11v10M11 8v16M11 16h10M21 8v16M25 11v10" stroke="#ff8a66" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>Moodrep<button type="button" class="abtn" popovertarget="aboutapp" aria-label="About Moodrep" title="About Moodrep"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.600v.1"/></svg></button></p><div>
 <h1>Today’s workout, built around you</h1><p>Tell it how you feel and tap the muscles you want. The plan changes every day.</p>
 <fieldset><legend>How do you feel?</legend><div class="row" id="moods"></div></fieldset>
 <fieldset><legend>Target areas</legend><div class="row" id="muscles"></div></fieldset></div>
@@ -122,7 +122,7 @@ select{display:block;width:100%;height:52px;margin-top:6px;padding:0 14px;border
 </style>
 <section id="insights" class="band"><div class="in"><h2>Your progress</h2><div id="sum"></div><div id="ins"><div><h3>Areas trained in the last 7 days</h3><div class="bars" id="areas"></div></div><div><h3>Personal records</h3><ul id="recs"></ul></div><div><h3>What lifts your mood</h3><div id="moodi"></div></div><div><h3>Favourites and hidden exercises</h3><p id="favs" class="soft"></p><div class="row" id="bans" style="margin-top:12px"></div></div></div></div></section>
 <section id="log" class="band"><div class="in"><h2 id="lt">Your last two weeks</h2><div id="week"></div><ul id="hist"></ul></div></section>
-<footer style="padding:20px max(5vw,16px) 36px"><p class="in soft">Created by <b style="color:var(--ink);font-weight:600">Pranay Ninawe</b></p></footer>
+<footer style="padding:20px max(5vw,16px) 36px"><p class="in soft">Created by <b style="color:var(--ink);font-weight:600">Pranay Ninawe</b> <button type="button" class="alink" popovertarget="aboutapp">About Moodrep</button></p></footer>
 <style>
 dialog{border:0;padding:0;width:min(960px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:30px;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#1d060dcc}
 #dg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}#stage{background:var(--panel);display:grid;align-content:start;padding:18px 18px 26px;background:linear-gradient(180deg,var(--panel),var(--chip))}#stage svg{width:100%}#stage .row{justify-content:center;margin-top:10px}
@@ -628,4 +628,36 @@ if(!window.claude){
   wcol=db.collection('data/users/'+id+'/lists/weights');const q=await wcol.orderBy('at','desc').limit(1500).get(),c=clean(q.docs.map(x=>({...x.data(),id:x.id}))),ids=new Set(c.map(w=>w.id)),mine=W.filter(w=>!ids.has(w.id)&&(w.u||q.metadata?.fromCache));
   W=[...c,...mine].sort((a,b)=>a.at-b.at);keep();if($('dlg').open){if(!timed(X()))panel('l',X())}else draw();for(const w of mine)if(w.u)await push(w)}catch{}})();
 }
-</script></body></html>
+</script><!-- About page. Opens without any script, through the popover attribute. -->
+<style>
+.abtn{all:unset;pointer-events:auto;box-sizing:border-box;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;cursor:pointer;color:inherit;flex:none}.abtn svg{display:block}
+.alink{all:unset;box-sizing:border-box;display:inline-block;cursor:pointer;margin-left:12px;padding:10px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.abtn:focus-visible,.alink:focus-visible,#aboutapp button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+html:has(#aboutapp:popover-open){overflow:hidden}
+#aboutapp{--ab:light-dark(#fff,#1d0a10);--ai:light-dark(#2a0d17,#fbeef0);--am:light-dark(#76505b,#d3adb6);--al:light-dark(#ead9dd,#4a2430);--cov:radial-gradient(90% 120% at 80% 20%,#86263d,#4c1121 60%,#340914);--coi:#fff;--num:#ff8a66;--nui:#2a0d17;--hf:"Bodoni Moda",Didot,Georgia,serif;--hw:500;--hs:clamp(48px,14vw,72px);box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(640px,100%);max-width:none;height:100dvh;max-height:none;padding:0;border:0;overflow:auto;overscroll-behavior:contain;background:var(--ab);color:var(--ai);text-align:left;text-shadow:none;line-height:1.55;font-size:17px;z-index:99}
+#aboutapp::backdrop{background:#000a}
+#aboutapp *{box-sizing:border-box}
+#aboutapp .x{all:unset;border:1px solid var(--al);box-sizing:border-box;position:sticky;top:max(12px,env(safe-area-inset-top));z-index:2;float:right;margin:12px 14px -56px 0;width:44px;height:44px;border-radius:50%;background:var(--ab);color:var(--ai);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 6px #0003}
+#aboutapp .cover{background:var(--cov);color:var(--coi);padding:max(72px,calc(env(safe-area-inset-top) + 60px)) 24px 30px}
+#aboutapp .cover h2{margin:0;padding-right:20px;color:inherit;font-family:var(--hf);font-weight:var(--hw);font-size:var(--hs);line-height:1;letter-spacing:-.02em;text-align:left;text-wrap:balance}
+#aboutapp .cover p{margin:16px 0 0;max-width:34ch;color:inherit;font-size:20px;line-height:1.4;font-weight:500}
+#aboutapp .txt{padding:8px 24px 44px}
+#aboutapp h3{margin:28px 0 6px;color:inherit;font-family:var(--hf);font-weight:var(--hw);font-size:26px;line-height:1.15;letter-spacing:-.01em}
+#aboutapp .txt p{margin:0;max-width:60ch;color:inherit;font-size:17px;line-height:1.55}
+#aboutapp ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:s}
+#aboutapp li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:0 14px;margin:0;padding:14px 0;border-top:1px solid var(--al);max-width:none}#aboutapp li:first-child{border-top:0}
+#aboutapp li::before{content:counter(s);grid-row:1/3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--num);color:var(--nui);font-weight:700;font-size:17px;line-height:1}
+#aboutapp li strong{font-weight:650;font-size:18px}#aboutapp li span{grid-column:2;color:var(--am);display:block}#aboutapp li b{color:var(--ai);font-weight:600}
+#aboutapp .txt .small{margin-top:10px;color:var(--am);font-size:16px}#aboutapp .small b{color:var(--ai)}#aboutapp .txt .sig{margin-top:30px;padding-top:18px;border-top:1px solid var(--al);color:var(--am)}#aboutapp .sig b{color:var(--ai)}
+@media(min-width:700px){#aboutapp{height:fit-content;max-height:88vh;border-radius:22px}}
+@media(prefers-reduced-motion:no-preference){#aboutapp:popover-open{animation:abin .28s cubic-bezier(.2,.8,.2,1)}@keyframes abin{from{opacity:0;transform:translateY(18px)}}}
+#top #brand .abtn{margin-left:auto;padding:0;background:#ffffff12;color:#fff}
+</style>
+<div id="aboutapp" popover role="dialog" aria-labelledby="aboutapp-t"><button type="button" class="x" popovertarget="aboutapp" popovertargetaction="hide" aria-label="Close" autofocus><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="cover"><h2 id="aboutapp-t">Moodrep</h2><p>A workout for today, chosen by how you feel and the muscles you want to train.</p></div>
+<div class="txt"><h3>Why we built it</h3><p>Most plans expect the same energy every day. Some days you’re tired, sore or stressed. We wanted a workout that starts with how you feel, not with a fixed programme.</p>
+<h3>The problem it solves</h3><p>Deciding what to do is often harder than doing it. Moodrep takes that decision away, shows how each exercise is done and remembers what you lifted.</p>
+<h3>How to use it</h3><ol><li><strong>Say how you feel</strong><span>Pick a mood and the areas you want to train, or tap <b>Pick for me</b>.</span></li><li><strong>Set the details</strong><span>Choose your time, goal, equipment and level.</span></li><li><strong>Start</strong><span>Tap <b>Start guided workout</b>. Open any exercise to see how it’s done, or swap it.</span></li><li><strong>Track it</strong><span>Tick off what you did and tap <b>Save workout</b>. Your progress and records build up below.</span></li></ol>
+<h3>Good to know</h3><p class="small">Stop if something hurts sharply, or if you feel dizzy or get chest pain. If you have an injury or health condition, check with a doctor or physio first.</p>
+<p class="sig">Created by <b>Pranay Ninawe</b></p></div></div>
+</body></html>
