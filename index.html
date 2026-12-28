@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><meta name="author" content="Pranay Ninawe">
 <title>Moodrep</title>
 <meta name="claude:search" content="Moodrep is a daily workout generator with animated exercise demos. A person picks a mood, taps muscles on a body map, sets goal, level, time from 5 to 90 minutes and equipment, and gets a plan that changes each day, with swaps, timers, a weight and reps log with progress charts, and a history. It also has a weekly training plan, a voice guided mode, favourites, records and mood insights. Deep burgundy and white with coral highlights and elegant serif numerals. Also: fitness planner, home and gym workout app.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -122,6 +122,7 @@ select{display:block;width:100%;height:52px;margin-top:6px;padding:0 14px;border
 </style>
 <section id="insights" class="band"><div class="in"><h2>Your progress</h2><div id="sum"></div><div id="ins"><div><h3>Areas trained in the last 7 days</h3><div class="bars" id="areas"></div></div><div><h3>Personal records</h3><ul id="recs"></ul></div><div><h3>What lifts your mood</h3><div id="moodi"></div></div><div><h3>Favourites and hidden exercises</h3><p id="favs" class="soft"></p><div class="row" id="bans" style="margin-top:12px"></div></div></div></div></section>
 <section id="log" class="band"><div class="in"><h2 id="lt">Your last two weeks</h2><div id="week"></div><ul id="hist"></ul></div></section>
+<footer style="padding:20px max(5vw,16px) 36px"><p class="in soft">Created by <b style="color:var(--ink);font-weight:600">Pranay Ninawe</b></p></footer>
 <style>
 dialog{border:0;padding:0;width:min(960px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:30px;background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#1d060dcc}
 #dg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}#stage{background:var(--panel);display:grid;align-content:start;padding:18px 18px 26px;background:linear-gradient(180deg,var(--panel),var(--chip))}#stage svg{width:100%}#stage .row{justify-content:center;margin-top:10px}
