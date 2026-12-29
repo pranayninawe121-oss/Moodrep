@@ -1,0 +1,36 @@
+/* Moodrep offline support. The page is always fetched fresh when there is a connection;
+   the saved copy is only used without one. Workouts themselves live in localStorage. */
+const SHELL = 'moodrep-1';
+
+self.addEventListener('install', e => e.waitUntil((async () => {
+  const c = await caches.open(SHELL);
+  await c.addAll(['./', 'manifest.webmanifest', 'icons/icon-192.png']);
+  await self.skipWaiting();
+})()));
+
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k !== SHELL) await caches.delete(k);
+  await self.clients.claim();
+})()));
+
+async function page(request) {
+  const c = await caches.open(SHELL), stop = new AbortController(), t = setTimeout(() => stop.abort(), 5000);
+  try {
+    const r = await fetch(request.url, {signal: stop.signal});
+    if (r.ok) await c.put('./', r.clone());
+    return r;
+  } catch { return (await c.match('./')) || Response.error(); } finally { clearTimeout(t); }
+}
+async function saved(request) {
+  const c = await caches.open(SHELL), hit = await c.match(request);
+  if (hit) return hit;
+  const r = await fetch(request);
+  if (r.ok || r.type === 'opaque') await c.put(request, r.clone());
+  return r;
+}
+self.addEventListener('fetch', e => {
+  const {request} = e, u = request.url;
+  if (request.method !== 'GET') return;
+  if (request.mode === 'navigate') e.respondWith(page(request));
+  else if (/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u) || u.startsWith(self.registration.scope + 'icons/')) e.respondWith(saved(request));
+});
