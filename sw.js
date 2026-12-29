@@ -1,10 +1,10 @@
 /* Moodrep offline support. The page is always fetched fresh when there is a connection;
    the saved copy is only used without one. Workouts themselves live in localStorage. */
-const SHELL = 'moodrep-1';
+const SHELL = 'moodrep-2';
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(SHELL);
-  await c.addAll(['./', 'manifest.webmanifest', 'icons/icon-192.png']);
+  await c.addAll(['./', 'manifest.webmanifest', 'icons/icon-192.png', 'fonts/hanken-grotesk-latin.woff2', 'fonts/bodoni-moda-latin.woff2']);
   await self.skipWaiting();
 })()));
 
@@ -32,5 +32,5 @@ self.addEventListener('fetch', e => {
   const {request} = e, u = request.url;
   if (request.method !== 'GET') return;
   if (request.mode === 'navigate') e.respondWith(page(request));
-  else if (/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u) || u.startsWith(self.registration.scope + 'icons/')) e.respondWith(saved(request));
+  else if (['icons/', 'fonts/'].some(d => u.startsWith(self.registration.scope + d))) e.respondWith(saved(request));
 });

@@ -13,4 +13,6 @@ A workout for today, chosen by how you feel and the muscles you want to train. L
 
 Everything is in `index.html`, with no build step. `sw.js` and `manifest.webmanifest` handle installing and offline use. Workouts are saved in the browser only; use Backup in the app to move them.
 
+Fonts are served from `fonts/` (Bodoni Moda and Hanken Grotesk, SIL Open Font License), so the page makes no requests to other sites.
+
 Created by Pranay Ninawe
