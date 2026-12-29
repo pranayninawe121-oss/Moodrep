@@ -6,6 +6,7 @@ A workout for today, chosen by how you feel and the muscles you want to train. L
 - Daily plan by mood, goal, time, equipment and level, or a fixed training week
 - Your own workouts, supersets, warm-up sets, plate calculator and weight targets
 - Progress: weights, estimated one-rep max, sets per muscle, body measurements
+- Any plan, saved workout or training week as a PDF with pictures
 - English and German
 - Installs on a phone and works offline
 
