@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="author" content="Pranay Ninawe">
 <title>Moodrep</title>
 <meta name="claude:search" content="Moodrep is a daily workout generator with animated exercise demos. A person picks a mood, taps muscles on a body map, sets goal, level, time from 5 to 90 minutes and equipment, and gets a plan that changes each day, with swaps, timers, a weight and reps log with progress charts, and a history. It also has a weekly training plan, a voice guided mode, favourites, records and mood insights. Deep burgundy and white with coral highlights and elegant serif numerals. Also: fitness planner, home and gym workout app.">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#4c1121"><meta name="apple-mobile-web-app-title" content="Moodrep"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234c1121'/%3E%3Cpath d='M7 11v10M11 8v16M11 16h10M21 8v16M25 11v10' stroke='%23ff8a66' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Hanken+Grotesk:wght@400;500;600&display=swap">
@@ -231,6 +231,8 @@ details.strip{padding:0;margin:4px 0}details.strip summary{display:flex;align-it
   #mob{display:inline-flex}#mo{display:none}#tools.open #mo{display:grid;flex:1 0 100%;border:1px solid var(--line);border-radius:18px;overflow:hidden}#mo button{justify-content:flex-start;border-radius:0;background:none;min-height:52px;padding-inline:18px}#mo button+button{border-top:1px solid var(--line)}
   #tools.ed #mob,#tools.ed #mo button:not(#edb){display:none}#tools.ed #mo{display:contents}#tools.ed #edb{border-radius:99px;background:var(--act);color:var(--onact);min-height:44px}}
 @media(prefers-reduced-motion:reduce){#fabw{animation:none}}@media(min-width:721px){#fabw{display:none}}
+/* phones: no pinch or double-tap zoom, scrolling stays */
+@media(pointer:coarse){html,body,dialog,button{touch-action:pan-x pan-y}}
 </style>
 <dialog id="lib" aria-labelledby="lh"><header><div><h2 id="lh">All exercises</h2><button data-x="libx">Done</button></div><input id="lq" class="tin" type="search" placeholder="Search by name or muscle" aria-label="Search exercises" autocomplete="off"><div id="lfl"><select id="lm" aria-label="Muscle"></select><select id="lg" aria-label="Equipment"></select></div><p id="lc" class="soft" role="status" style="font-size:14px"></p></header><ul id="ll"></ul></dialog>
 <div id="fabw" hidden><button type="button" id="fab" data-x="fab"></button></div>
@@ -1809,6 +1811,8 @@ async function saveFile(blob,name){const f=new File([blob],name,{type:blob.type}
   if(window.claude){await dl.save({filename:name,data:blob});return true}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return true}
 async function pdf(sheets,m){try{if(!sheets.length||!sheets[0].items.length){m.textContent='Add at least one exercise first.';return}const slug=sheets.length>1?tr('week'):sheets[0].title.normalize('NFD').replace(/[^\w ]/g,'').trim().toLowerCase().replace(/ +/g,'-')||'workout';if(await saveFile(makePdf(sheets),`moodrep-${slug}.pdf`))m.textContent='PDF saved. You find it in your downloads.'}catch{m.textContent='The PDF could not be saved in this browser.'}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const k=b.dataset.x;if(k==='pdf')pdf([todaySheet()],$('msg'));if(k==='pdfw')pdf(weekSheets(),$('wkm'));if(k==='pdfo')pdf([ownSheet(P.rt[+b.dataset.v])],$('rtm'))});
+// Safari ignores the viewport setting for pinching, so the gesture is stopped here
+if(IOS)for(const t of['gesturestart','gesturechange'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});
 
 autoGear();if(S.v!==3&&!own()&&!S.done.length)S.plan=[];S.v=3;
 if(!S.plan.length&&!own()||S.src==='own'&&!S.plan.length)make();draw();
